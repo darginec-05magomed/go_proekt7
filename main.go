@@ -99,6 +99,16 @@ func getArtist(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	w.Write(resp)
 }
+func deleteArtist(w http.ResponseWriter, r *http.Request) {
+	id := chi.URLParam(r, "id")
+	_, ok := artists[id]
+	if !ok {
+		http.Error(w, "Артист не найден", http.StatusNoContent)
+		return
+	}
+	delete(artists, id)
+	w.WriteHeader(http.StatusNoContent)
+}
 func main() {
 	// создаем новый роутер
 	r := chi.NewRouter()
@@ -109,6 +119,7 @@ func main() {
 	r.Post("/artists", postArtist)
 	// регистрируем в роутере эндпоинт `/artist/{id}` с методом GET, для которого используется обработчик `getArtist`
 	r.Get("/artist/{id}", getArtist)
+	r.Delete("/artist/{id}", deleteArtist)
 
 	// запускаем сервер
 	if err := http.ListenAndServe(":8080", r); err != nil {
