@@ -50,7 +50,7 @@ func mainHandle(w http.ResponseWriter, req *http.Request) {
 }
 
 func TestMainHandlerSuccess(t *testing.T) {
-	req := httptest.NewRequest("GET", "/cafe?city=moscow&count-2", nil)
+	req := httptest.NewRequest("GET", "/cafe?city=moscow&count=2", nil)
 	responseRecorder := httptest.NewRecorder()
 	handler := http.HandlerFunc(mainHandle)
 	handler.ServeHTTP(responseRecorder, req)
